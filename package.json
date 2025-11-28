@@ -1,0 +1,21 @@
+{
+  "name": "github-analytics-dashboard",
+  "version": "1.0.0",
+  "description": "GitHub commit analytics dashboard with Express backend and Chart.js frontend",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "NODE_ENV=development node src/server.js",
+    "test": "echo \"No automated tests set up yet\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

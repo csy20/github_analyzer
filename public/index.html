@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>GitHub Commit Analytics Dashboard</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">GitHub Insights</p>
+          <h1>Commit Analytics Dashboard</h1>
+          <p class="lede">
+            Pull repos, aggregate commit activity, and explore languages and top projects with a single glance.
+          </p>
+          <form id="user-form" class="user-form">
+            <label for="username">GitHub username</label>
+            <div class="input-row">
+              <input
+                id="username"
+                name="username"
+                type="text"
+                placeholder="octocat"
+                autocomplete="off"
+                required
+              />
+              <button type="submit">Analyze</button>
+            </div>
+            <p class="hint">
+              Uses the GitHub API. Add a <code>GITHUB_TOKEN</code> env var on the server to avoid rate limits.
+            </p>
+          </form>
+        </div>
+        <div class="profile" id="profile-card">
+          <div class="avatar-shell">
+            <img id="avatar" alt="Avatar" src="" />
+            <span class="status-dot" title="Live data"></span>
+          </div>
+          <div>
+            <p class="name" id="name">—</p>
+            <a id="profile-link" href="#" target="_blank" rel="noreferrer">View profile</a>
+            <p class="meta" id="bio"> </p>
+            <p class="meta" id="location"> </p>
+          </div>
+        </div>
+      </header>
+
+      <section class="status-bar">
+        <p id="status">Enter a GitHub username to get started.</p>
+      </section>
+
+      <section class="stats-grid" id="stats-grid">
+        <div class="stat-card">
+          <p class="label">Repositories</p>
+          <p class="value" id="stat-repos">-</p>
+        </div>
+        <div class="stat-card">
+          <p class="label">Stars</p>
+          <p class="value" id="stat-stars">-</p>
+        </div>
+        <div class="stat-card">
+          <p class="label">Forks</p>
+          <p class="value" id="stat-forks">-</p>
+        </div>
+        <div class="stat-card">
+          <p class="label">Commits (analyzed)</p>
+          <p class="value" id="stat-commits">-</p>
+          <p class="sub-label" id="stat-commit-repos">-</p>
+        </div>
+      </section>
+
+      <section class="charts">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="label">Weekly commits (last 52 weeks)</p>
+              <h3>Momentum</h3>
+            </div>
+          </div>
+          <canvas id="weekly-chart" height="140"></canvas>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="label">Languages</p>
+              <h3>Stack mix</h3>
+            </div>
+          </div>
+          <canvas id="language-chart" height="200"></canvas>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="label">Top repositories</p>
+              <h3>Impact</h3>
+            </div>
+          </div>
+          <canvas id="top-repos-chart" height="200"></canvas>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="label">Active days</p>
+              <h3>Cadence</h3>
+            </div>
+          </div>
+          <canvas id="active-days-chart" height="180"></canvas>
+        </div>
+      </section>
+
+      <section class="repo-list panel">
+        <div class="panel-heading">
+          <div>
+            <p class="label">Projects</p>
+            <h3>Top repositories</h3>
+          </div>
+        </div>
+        <div id="repo-cards" class="repo-cards"></div>
+      </section>
+
+      <section class="warnings" id="warnings" hidden></section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="./main.js"></script>
+  </body>
+</html>
